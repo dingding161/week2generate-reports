@@ -1,0 +1,184 @@
+// Step 1: Create a Listing class
+
+class Listing {
+  String businessName;
+  String category;
+  String location;
+  String? phoneNumber;
+  double rating;
+
+  Listing({
+    required this.businessName,
+    required this.category,
+    required this.location,
+    this.phoneNumber,
+    required this.rating,
+  });
+}
+// Step 2: Create business listings
+
+List<Listing> listings = [
+  Listing(
+    businessName: 'Ekai Electronics',
+    category: 'Electronics',
+    location: 'Nairobi',
+    phoneNumber: '0712345678',
+    rating: 4.5,
+  ),
+
+  Listing(
+    businessName: 'Sunday Hotel',
+    category: 'Restaurant',
+    location: 'Kisumu',
+    phoneNumber: '0723456789',
+    rating: 4.2,
+  ),
+
+  Listing(
+    businessName: 'Nairobi Medical Centre',
+    category: 'Healthcare',
+    location: 'Nairobi',
+    rating: 4.8,
+  ),
+
+  Listing(
+    businessName: 'SmartTech Solutions',
+    category: 'Technology',
+    location: 'Mombasa',
+    phoneNumber: '0734567890',
+    rating: 4.6,
+  ),
+
+  Listing(
+    businessName: 'Green Valley Farm',
+    category: 'Agriculture',
+    location: 'Nakuru',
+    phoneNumber: '0745678901',
+    rating: 4.0,
+  ),
+];// Step 3: Generate reports
+
+void generateReport(List<Listing> businesses) {
+  print('\n========== COMMUNITY HUB REPORT ==========');
+
+  int totalBusinesses = businesses.length;
+  double totalRating = 0;
+
+  for (var business in businesses) {
+    totalRating += business.rating;
+  }
+
+  double averageRating =
+      totalBusinesses > 0 ? totalRating / totalBusinesses : 0;
+
+  print('Total Businesses: $totalBusinesses');
+  print('Average Business Rating: ${averageRating.toStringAsFixed(2)}');
+
+  print('==========================================');
+}// Step 4: Filter businesses by category
+
+void filterBusinesses(String selectedCategory) {
+  print('\nBusinesses in category: $selectedCategory');
+
+  var filteredBusinesses = listings
+      .where((business) =>
+          business.category.toLowerCase() ==
+          selectedCategory.toLowerCase())
+      .toList();
+
+  if (filteredBusinesses.isEmpty) {
+    print('No businesses found in this category.');
+  } else {
+    for (var business in filteredBusinesses) {
+      print(business.businessName);
+    }
+  }
+}
+filterBusinesses('Electronics');
+// Step 5: Search businesses by name
+
+void searchBusiness(String searchName) {
+  print('\nSearching for: $searchName');
+
+  var results = listings.where((business) =>
+      business.businessName.toLowerCase().contains(
+        searchName.toLowerCase(),
+      ));
+
+  if (results.isEmpty) {
+    print('Business not found.');
+  } else {
+    for (var business in results) {
+      print('Business: ${business.businessName}');
+      print('Category: ${business.category}');
+      print('Location: ${business.location}');
+    }
+  }
+}
+// Step 6: Sort businesses alphabetically
+
+void sortBusinesses() {
+  List<Listing> sortedBusinesses = List.from(listings);
+
+  sortedBusinesses.sort((a, b) =>
+      a.businessName.compareTo(b.businessName));
+
+  print('\n========== SORTED BUSINESS DIRECTORY ==========');
+
+  for (var business in sortedBusinesses) {
+    print(business.businessName);
+  }
+}
+// Step 7: Display business information safely
+
+void displayBusinesses() {
+  print('\n========== BUSINESS DIRECTORY ==========');
+
+  for (var business in listings) {
+    print('\nBusiness: ${business.businessName}');
+    print('Category: ${business.category}');
+    print('Location: ${business.location}');
+
+    print('Phone: ${business.phoneNumber ?? 'Not provided'}');
+
+    print('Rating: ${business.rating}');
+  }
+}
+// Step 8: Simulate loading business data
+
+Future<List<Listing>> loadBusinessData() async {
+  print('\nLoading business data...');
+
+  await Future.delayed(Duration(seconds: 2));
+
+  print('Business data loaded successfully!');
+
+  return listings;
+}
+// Step 9: Main function
+
+Future<void> main() async {
+  print('==========================================');
+  print(' COMMUNITY HUB DIRECTORY MANAGEMENT SYSTEM');
+  print('==========================================');
+
+  // Load business data
+  List<Listing> businesses = await loadBusinessData();
+
+  // Generate reports
+  generateReport(businesses);
+
+  // Display all businesses
+  displayBusinesses();
+
+  // Filter businesses
+  filterBusinesses('Electronics');
+
+  // Search for a business
+  searchBusiness('Ekai');
+
+  // Sort businesses
+  sortBusinesses();
+
+  print('\nThank you for using Community Hub!');
+}
